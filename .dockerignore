@@ -1,0 +1,49 @@
+# Python source files (we only copy compiled .pyc files)
+*.py
+!__init__.py
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter
+*.ipynb
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docker
+docker-compose.yml
+.dockerignore
+deploy.sh
+README.md
+
+# Environment
+.env
+.env.local
+
+# Test files
+test_*.py
+*_test.py

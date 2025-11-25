@@ -1,0 +1,23 @@
+services:
+  # Combined Nginx + Python Flask API
+  api:
+    image: chatbot-api:latest
+    container_name: chatbot-api
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3.1:latest}
+      - OLLAMA_GUARD_MODEL=${OLLAMA_GUARD_MODEL:-llama-guard3:1b}
+      - DB_FAISS_PATH=/app/vector_db
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:4200,http://localhost:80}
+    volumes:
+      - ../vector_db:/app/vector_db
+    networks:
+      - chatbot-network
+    restart: unless-stopped
+
+networks:
+  chatbot-network:
+    driver: bridge
